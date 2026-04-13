@@ -1,4 +1,9 @@
-fastapi<0.100
+fastapi
 uvicorn
-pydantic<2
+pydantic
 python-multipart
+opencv-python
+librosa
+moviepy
+numpy
+scipy

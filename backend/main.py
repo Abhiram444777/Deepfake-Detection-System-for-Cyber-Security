@@ -29,6 +29,8 @@ class DetectionResult(BaseModel):
     filename: str
     label: str
     confidence: float
+    visual_consistency: float = None
+    audio_integrity: float = None
     message: str
 
 @app.get("/")
@@ -38,7 +40,7 @@ async def root():
 @app.post("/detect", response_model=DetectionResult)
 async def detect_deepfake(file: UploadFile = File(...)):
     # Validate file type
-    allowed_extensions = ["jpg", "jpeg", "png", "mp4", "avi"]
+    allowed_extensions = ["jpg", "jpeg", "png", "mp4", "avi", "mov", "wav", "mp3"]
     ext = file.filename.split(".")[-1].lower()
     if ext not in allowed_extensions:
         raise HTTPException(status_code=400, detail="Unsupported file format")
@@ -60,6 +62,8 @@ async def detect_deepfake(file: UploadFile = File(...)):
             filename=file.filename,
             label=result["label"],
             confidence=result["confidence"],
+            visual_consistency=result.get("visual_consistency"),
+            audio_integrity=result.get("audio_integrity"),
             message=result["message"]
         )
     except Exception as e:
